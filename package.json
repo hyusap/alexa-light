@@ -1,0 +1,16 @@
+{
+  "name": "alexa-remote-control-http",
+  "version": "1.0.0",
+  "description": "HTTP interface for Alexa Remote Control",
+  "main": "server.ts",
+  "scripts": {
+    "start": "bun run server.ts",
+    "dev": "bun --watch server.ts"
+  },
+  "dependencies": {
+    "hono": "^3.11.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

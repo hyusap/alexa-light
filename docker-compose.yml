@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  alexa-remote:
+    build: .
+    container_name: alexa-remote-control
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # Set your refresh token here or use .env file
+      - REFRESH_TOKEN=${REFRESH_TOKEN}
+      # Optional: Override Amazon domain (default: amazon.com)
+      - AMAZON=${AMAZON:-amazon.com}
+      # Optional: Override Alexa domain (default: pitangui.amazon.com)
+      - ALEXA=${ALEXA:-pitangui.amazon.com}
+      # Optional: Set TTS locale (default: en-US)
+      - TTS_LOCALE=${TTS_LOCALE:-en-US}
+    env_file:
+      - .env
+    restart: unless-stopped
+    volumes:
+      # Mount cookie file to persist authentication
+      - ./data:/tmp
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
